@@ -28,26 +28,6 @@ variable "server_private_ip" {
   type        = string
 }
 
-variable "app_repo_url" {
-  description = "Repository URL synced on the application server at boot."
-  type        = string
-}
-
-variable "app_repo_branch" {
-  description = "Branch synced on the application server at boot."
-  type        = string
-}
-
-variable "app_deploy_commands" {
-  description = "Commands run as isucon after syncing the repository on the application server."
-  type        = list(string)
-}
-
-variable "app_service_name" {
-  description = "Systemd service restarted after syncing the repository on the application server."
-  type        = string
-}
-
 variable "benchmarker_ami_id" {
   description = "AMI ID for the benchmarker server."
   type        = string

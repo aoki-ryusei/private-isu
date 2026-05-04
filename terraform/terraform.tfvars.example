@@ -8,7 +8,3 @@ aws_profile    = "your-sso-profile"
 # benchmarker_private_ip     = "192.168.1.20"
 # server_ami_id              = "ami-0d92a4724cae6f07b"
 # benchmarker_ami_id         = "ami-0582a2a7fbe79a30d"
-# app_repo_url               = "https://github.com/aoki-ryusei/private-isu.git"
-# app_repo_branch            = "master"
-# app_deploy_commands        = ["cd /home/isucon/private_isu/webapp/ruby && make"]
-# app_service_name           = "isu-ruby"

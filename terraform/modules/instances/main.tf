@@ -45,12 +45,6 @@ resource "aws_instance" "server" {
   vpc_security_group_ids      = [var.security_group_id]
   associate_public_ip_address = false
   iam_instance_profile        = aws_iam_instance_profile.ssm_instance.name
-  user_data = templatefile("${path.module}/user_data_server.sh.tftpl", {
-    app_repo_url        = var.app_repo_url
-    app_repo_branch     = var.app_repo_branch
-    app_deploy_commands = var.app_deploy_commands
-    app_service_name    = var.app_service_name
-  })
 
   tags = merge(var.common_tags, {
     Name = "${var.name_prefix}-server"
