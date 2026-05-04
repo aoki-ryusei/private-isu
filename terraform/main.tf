@@ -28,6 +28,10 @@ module "instances" {
   server_ami_id             = var.server_ami_id
   server_instance_type      = var.server_instance_type
   server_private_ip         = var.server_private_ip
+  app_repo_url              = var.app_repo_url
+  app_repo_branch           = var.app_repo_branch
+  app_deploy_commands       = var.app_deploy_commands
+  app_service_name          = var.app_service_name
   benchmarker_ami_id        = var.benchmarker_ami_id
   benchmarker_instance_type = var.benchmarker_instance_type
   benchmarker_private_ip    = var.benchmarker_private_ip

@@ -52,6 +52,30 @@ variable "benchmarker_private_ip" {
   default     = "192.168.1.20"
 }
 
+variable "app_repo_url" {
+  description = "Repository URL synced on the application server at boot."
+  type        = string
+  default     = "https://github.com/aoki-ryusei/private-isu.git"
+}
+
+variable "app_repo_branch" {
+  description = "Branch synced on the application server at boot."
+  type        = string
+  default     = "master"
+}
+
+variable "app_deploy_commands" {
+  description = "Commands run as isucon after syncing the repository on the application server."
+  type        = list(string)
+  default     = ["cd /home/isucon/private_isu/webapp/ruby && /home/isucon/.local/ruby/bin/bundle install"]
+}
+
+variable "app_service_name" {
+  description = "Systemd service restarted after syncing the repository on the application server."
+  type        = string
+  default     = "isu-ruby"
+}
+
 variable "common_tags" {
   description = "Common tags applied to all resources."
   type        = map(string)

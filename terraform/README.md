@@ -42,3 +42,14 @@ terraform apply
 - AMI ID は gist 記載の値をそのまま既定値にしています。利用時点で利用不可になっている場合は `terraform.tfvars` で上書きしてください。
 - Session Manager 前提のため、セキュリティグループは `80`, `443` のみを公開しています。SSH (`22`) は開けていません。
 - EC2 には `AmazonSSMManagedInstanceCore` を付けた instance profile を設定しています。接続前に対象 AMI 側で SSM Agent が利用可能か確認してください。
+- 競技用サーバーは `user_data` で `app_repo_url` / `app_repo_branch` を初回起動時に同期し、`app_deploy_commands` 実行後に `app_service_name` を再起動します。EC2 再作成時も fork の状態までは復元されます。
+- `user_data` は初回起動時のみ自動実行されます。日々の確認は Session Manager で対象サーバーに入り、`git pull` と build / service 再起動を行う運用を想定しています。
+
+例: Go 実装を起動する場合の `terraform.tfvars`
+
+```hcl
+app_repo_url        = "https://github.com/aoki-ryusei/private-isu.git"
+app_repo_branch     = "main"
+app_deploy_commands = ["cd /home/isucon/private_isu/webapp/golang && make"]
+app_service_name    = "isu-go"
+```
