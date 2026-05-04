@@ -16,3 +16,12 @@ portal/tmp
 !/portal/log/.keep
 /portal/tmp
 .vagrant
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.tfvars
